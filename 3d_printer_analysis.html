@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D打印机购买方案分析</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #7f8c8d;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            margin: 0 5px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .comparison-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s ease;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .price-highlight {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .price-discount {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .scheme-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .scheme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .scheme-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .scheme-total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .scheme-description {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #856404;
+            font-style: italic;
+        }
+
+        .scheme-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .scheme-table th {
+            background: #6c757d;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .scheme-table td {
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 14px;
+        }
+
+        .scheme-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .total-row {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .compare-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .compare-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .features-list {
+            background: #e8f5e8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .features-list h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features-list li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+
+        .warning-box h4 {
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                margin: 5px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+            
+            .scheme-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* 移动端表格优化 - 卡片式布局 */
+            
+            .mobile-model-card {
+                background: white;
+                border-radius: 15px;
+                margin-bottom: 20px;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                border-left: 5px solid #667eea;
+            }
+            
+            .mobile-model-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #f1f3f4;
+            }
+            
+            .mobile-model-name {
+                font-size: 1.3em;
+                font-weight: bold;
+                color: #2c3e50;
+            }
+            
+            .mobile-model-size {
+                background: #e3f2fd;
+                color: #1976d2;
+                padding: 5px 10px;
+                border-radius: 20px;
+                font-size: 0.9em;
+                font-weight: 500;
+            }
+            
+            .mobile-price-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+            }
+            
+            .mobile-price-label {
+                color: #666;
+                font-weight: 500;
+            }
+            
+            .mobile-price-normal {
+                color: #e74c3c;
+                font-weight: bold;
+                text-decoration: line-through;
+            }
+            
+            .mobile-price-discount {
+                color: #27ae60;
+                font-weight: bold;
+                font-size: 1.1em;
+            }
+            
+            .mobile-features {
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 10px;
+                margin-top: 15px;
+            }
+            
+            .mobile-features-title {
+                font-weight: bold;
+                color: #495057;
+                margin-bottom: 8px;
+            }
+            
+            .mobile-features-text {
+                color: #6c757d;
+                line-height: 1.5;
+                font-size: 0.95em;
+            }
+        }
+
+        /* 默认桌面端显示表格，隐藏移动端布局 */
+        .mobile-comparison {
+            display: none;
+        }
+        
+        .comparison-table {
+            display: table;
+        }
+
+        /* 移动端显示卡片，隐藏表格 */
+        @media (max-width: 768px) {
+            .mobile-comparison {
+                display: block !important;
+            }
+            
+            .comparison-table {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖨️ 3D打印机购买方案分析</h1>
+            <p>专业的机型参数对比与购买建议</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('models')">机型对比</button>
+            <button class="nav-tab" onclick="showSection('schemes')">购买方案</button>
+            <button class="nav-tab" onclick="showSection('analysis')">方案分析</button>
+        </div>
+
+        <!-- 机型对比部分 -->
+        <div id="models" class="content-section active">
+            <h2 class="section-title">机型参数对比</h2>
+            
+            <!-- 桌面端表格 -->
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>机型</th>
+                        <th>正常价格</th>
+                        <th>国补价格<br><small>(开不了发票)</small></th>
+                        <th>打印尺寸</th>
+                        <th>特点</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>H2S</strong></td>
+                        <td class="price-highlight">¥9,999</td>
+                        <td class="price-discount">¥8,482</td>
+                        <td>340×320×340</td>
+                        <td>可稳定打印碳纤维等高强度材料，多材料打印，大零件可打印，自动调节参数，大大节约机器调试时间</td>
+                    </tr>
+                    <tr>
+                        <td><strong>P2s AMS</strong><br><small>(预售)</small></td>
+                        <td class="price-highlight">¥4,939</td>
+                        <td class="price-discount">¥4,198</td>
+                        <td>256×256×256</td>
+                        <td>支持多种材料同时打印，增加产品的自主性</td>
+                    </tr>
+                    <tr>
+                        <td><strong>P2s</strong><br><small>(预售)</small></td>
+                        <td class="price-highlight">¥3,699</td>
+                        <td class="price-discount">¥2,944</td>
+                        <td>256×256×256</td>
+                        <td>近期最新上市，P1s升级款，在机器调试和参数校准上极大的节约了工序节约时间与提高打印质量</td>
+                    </tr>
+                    <tr>
+                        <td><strong>P1s</strong><br><small>(降价)</small></td>
+                        <td class="price-highlight">¥2,344</td>
+                        <td class="price-discount">¥1,992</td>
+                        <td>256×256×256</td>
+                        <td>自动调平，打印稳定</td>
+                    </tr>
+                    <tr>
+                        <td><strong>A1</strong></td>
+                        <td class="price-highlight">¥1,509</td>
+                        <td class="price-discount">¥1,282</td>
+                        <td>256×256×256</td>
+                        <td>平台移动，对于接触面小的模型，容易脱板</td>
+                    </tr>
+                    <tr>
+                        <td><strong>创想Ender3</strong></td>
+                        <td class="price-highlight">¥749</td>
+                        <td class="price-discount">¥636</td>
+                        <td>220×220×240</td>
+                        <td>机器容易出问题，维修时间和调参时间成本较高</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 移动端卡片布局 -->
+            <div class="mobile-comparison">
+                <div class="mobile-model-card">
+                    <div class="mobile-model-header">
+                        <div class="mobile-model-name">H2S</div>
+                        <div class="mobile-model-size">340×320×340</div>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">正常价格:</span>
+                        <span class="mobile-price-normal">¥9,999</span>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">国补价格:</span>
+                        <span class="mobile-price-discount">¥8,482</span>
+                    </div>
+                    <div class="mobile-features">
+                        <div class="mobile-features-title">🔥 核心特点</div>
+                        <div class="mobile-features-text">可稳定打印碳纤维等高强度材料，多材料打印，大零件可打印，自动调节参数，大大节约机器调试时间</div>
+                    </div>
+                </div>
+
+                <div class="mobile-model-card">
+                    <div class="mobile-model-header">
+                        <div class="mobile-model-name">P2s AMS <small>(预售)</small></div>
+                        <div class="mobile-model-size">256×256×256</div>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">正常价格:</span>
+                        <span class="mobile-price-normal">¥4,939</span>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">国补价格:</span>
+                        <span class="mobile-price-discount">¥4,198</span>
+                    </div>
+                    <div class="mobile-features">
+                        <div class="mobile-features-title">🎯 核心特点</div>
+                        <div class="mobile-features-text">支持多种材料同时打印，增加产品的自主性</div>
+                    </div>
+                </div>
+
+                <div class="mobile-model-card">
+                    <div class="mobile-model-header">
+                        <div class="mobile-model-name">P2s <small>(预售)</small></div>
+                        <div class="mobile-model-size">256×256×256</div>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">正常价格:</span>
+                        <span class="mobile-price-normal">¥3,699</span>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">国补价格:</span>
+                        <span class="mobile-price-discount">¥2,944</span>
+                    </div>
+                    <div class="mobile-features">
+                        <div class="mobile-features-title">⭐ 核心特点</div>
+                        <div class="mobile-features-text">近期最新上市，P1s升级款，在机器调试和参数校准上极大的节约了工序节约时间与提高打印质量</div>
+                    </div>
+                </div>
+
+                <div class="mobile-model-card">
+                    <div class="mobile-model-header">
+                        <div class="mobile-model-name">P1s <small>(降价)</small></div>
+                        <div class="mobile-model-size">256×256×256</div>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">正常价格:</span>
+                        <span class="mobile-price-normal">¥2,344</span>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">国补价格:</span>
+                        <span class="mobile-price-discount">¥1,992</span>
+                    </div>
+                    <div class="mobile-features">
+                        <div class="mobile-features-title">✅ 核心特点</div>
+                        <div class="mobile-features-text">自动调平，打印稳定</div>
+                    </div>
+                </div>
+
+                <div class="mobile-model-card">
+                    <div class="mobile-model-header">
+                        <div class="mobile-model-name">A1</div>
+                        <div class="mobile-model-size">256×256×256</div>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">正常价格:</span>
+                        <span class="mobile-price-normal">¥1,509</span>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">国补价格:</span>
+                        <span class="mobile-price-discount">¥1,282</span>
+                    </div>
+                    <div class="mobile-features">
+                        <div class="mobile-features-title">⚠️ 核心特点</div>
+                        <div class="mobile-features-text">平台移动，对于接触面小的模型，容易脱板</div>
+                    </div>
+                </div>
+
+                <div class="mobile-model-card">
+                    <div class="mobile-model-header">
+                        <div class="mobile-model-name">创想Ender3</div>
+                        <div class="mobile-model-size">220×220×240</div>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">正常价格:</span>
+                        <span class="mobile-price-normal">¥749</span>
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-price-label">国补价格:</span>
+                        <span class="mobile-price-discount">¥636</span>
+                    </div>
+                    <div class="mobile-features">
+                        <div class="mobile-features-title">❌ 风险提示</div>
+                        <div class="mobile-features-text">机器容易出问题，维修时间和调参时间成本较高</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 购买方案部分 -->
+        <div id="schemes" class="content-section">
+            <h2 class="section-title">购买方案详情</h2>
+            
+            <div class="scheme-grid">
+                <!-- 方案一 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案一 - 旗舰配置</div>
+                        <div class="scheme-total">¥22,172</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>优势：</strong>可以实现高设计自由度，大部件实测，多材料复合打印，节约机器调试时间，并且满足产能需求<br>
+                        <strong>缺点：</strong>太过昂贵
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>H2S</td><td>1</td><td>¥9,999</td><td>¥8,482</td></tr>
+                            <tr><td>P2s AMS</td><td>1</td><td>¥4,939</td><td>¥4,198</td></tr>
+                            <tr><td>P2s(预售)</td><td>1</td><td>¥3,699</td><td>¥2,944</td></tr>
+                            <tr><td>P1s(降价)</td><td>2</td><td>¥4,688</td><td>¥3,984</td></tr>
+                            <tr><td>A1</td><td>2</td><td>¥3,018</td><td>¥2,564</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥26,343</strong></td><td><strong>¥22,172</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 方案二 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案二 - 高端配置</div>
+                        <div class="scheme-total">¥13,690</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>特点：</strong>可以实现多材料复合打印，并且节约机器调试时间，满足产能需求，价格略高
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P2s AMS</td><td>1</td><td>¥4,939</td><td>¥4,198</td></tr>
+                            <tr><td>P2s(预售)</td><td>1</td><td>¥3,699</td><td>¥2,944</td></tr>
+                            <tr><td>P1s(降价)</td><td>2</td><td>¥4,688</td><td>¥3,984</td></tr>
+                            <tr><td>A1</td><td>2</td><td>¥3,018</td><td>¥2,564</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥16,344</strong></td><td><strong>¥13,690</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 方案三 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案三 - 均衡配置</div>
+                        <div class="scheme-total">¥10,746</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>特点：</strong>可以实现多材料复合打印，并且节约部分机器调试时间，满足产能需求
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P2s AMS</td><td>1</td><td>¥4,939</td><td>¥4,198</td></tr>
+                            <tr><td>P1s(降价)</td><td>2</td><td>¥4,688</td><td>¥3,984</td></tr>
+                            <tr><td>A1</td><td>2</td><td>¥3,018</td><td>¥2,564</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥12,645</strong></td><td><strong>¥10,746</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 方案四 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案四 - 实用配置</div>
+                        <div class="scheme-total">¥9,464</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>特点：</strong>可以实现多材料复合打印，并且节约部分机器调试时间，基本满足产能需求
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P2s AMS</td><td>1</td><td>¥4,939</td><td>¥4,198</td></tr>
+                            <tr><td>P1s(降价)</td><td>2</td><td>¥4,688</td><td>¥3,984</td></tr>
+                            <tr><td>A1</td><td>1</td><td>¥1,509</td><td>¥1,282</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥11,136</strong></td><td><strong>¥9,464</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 方案五 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案五 - 经济配置</div>
+                        <div class="scheme-total">¥8,210</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>特点：</strong>节约部分机器调试时间，基本满足产能需求
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P2s(预售)</td><td>1</td><td>¥3,699</td><td>¥2,944</td></tr>
+                            <tr><td>P1s(降价)</td><td>2</td><td>¥4,688</td><td>¥3,984</td></tr>
+                            <tr><td>A1</td><td>1</td><td>¥1,509</td><td>¥1,282</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥9,896</strong></td><td><strong>¥8,210</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 方案六 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案六 - 基础配置</div>
+                        <div class="scheme-total">¥5,182</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>特点：</strong>满足产能需求<br>
+                        <strong>风险：</strong>创想三维机器易故障，会花费较多时间，且造成耗材浪费
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P1s(降价)</td><td>1</td><td>¥2,344</td><td>¥1,992</td></tr>
+                            <tr><td>A1</td><td>1</td><td>¥1,509</td><td>¥1,282</td></tr>
+                            <tr><td>创想Ender3</td><td>3</td><td>¥2,247</td><td>¥1,908</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥6,100</strong></td><td><strong>¥5,182</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 方案七 -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-title">方案七 - 入门配置</div>
+                        <div class="scheme-total">¥3,175</div>
+                    </div>
+                    <div class="scheme-description">
+                        <strong>特点：</strong>满足产能需求，价格便宜<br>
+                        <strong>风险：</strong>创想三维机器易故障，会花费较多时间，且造成耗材浪费
+                    </div>
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>机型</th>
+                                <th>数量</th>
+                                <th>正常价格</th>
+                                <th>国补价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>创想Ender3</td><td>5</td><td>¥3,745</td><td>¥3,175</td></tr>
+                            <tr class="total-row"><td colspan="2"><strong>总价格</strong></td><td><strong>¥3,745</strong></td><td><strong>¥3,175</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 方案分析部分 -->
+        <div id="analysis" class="content-section">
+            <h2 class="section-title">方案分析与建议</h2>
+            
+            <div class="features-list">
+                <h4>🎯 推荐方案排序（性价比角度）</h4>
+                <ul>
+                    <li><strong>方案三</strong> - 最佳性价比，多材料打印+节约调试时间+满足产能</li>
+                    <li><strong>方案四</strong> - 次优选择，略减配置但仍保持核心功能</li>
+                    <li><strong>方案二</strong> - 高端选择，功能全面但价格较高</li>
+                    <li><strong>方案五</strong> - 经济实用，基本满足需求</li>
+                </ul>
+            </div>
+
+            <div class="features-list">
+                <h4>✅ 各方案核心优势</h4>
+                <ul>
+                    <li><strong>方案一：</strong>顶级配置，包含H2S大尺寸高强度材料打印能力</li>
+                    <li><strong>方案二-四：</strong>都具备多材料打印能力（P2s AMS）</li>
+                    <li><strong>方案三-五：</strong>都包含P1s/P2s的自动调试功能</li>
+                    <li><strong>方案一-六：</strong>都能满足基本产能需求</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ 重要风险提示</h4>
+                <p><strong>方案六、七风险分析：</strong></p>
+                <ul>
+                    <li>创想Ender3虽然价格便宜，但故障率高</li>
+                    <li>维修时间成本和调参时间成本较高</li>
+                    <li>容易造成耗材浪费，长期成本可能更高</li>
+                    <li>不建议作为主力生产设备使用</li>
+                </ul>
+            </div>
+
+            <div class="features-list">
+                <h4>💡 选择建议</h4>
+                <ul>
+                    <li><strong>预算充足：</strong>选择方案一或方案二，获得最佳体验</li>
+                    <li><strong>平衡考虑：</strong>推荐方案三，性价比最高</li>
+                    <li><strong>预算有限：</strong>选择方案四或方案五</li>
+                    <li><strong>避免选择：</strong>方案六、七风险较高，不推荐</li>
+                </ul>
+            </div>
+
+            <div class="comparison-controls">
+                <button class="compare-btn" onclick="showPriceComparison()">查看价格对比图表</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // 隐藏所有内容区域
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 移除所有标签的活动状态
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // 显示选中的内容区域
+            document.getElementById(sectionId).classList.add('active');
+
+            // 激活对应的标签
+            event.target.classList.add('active');
+        }
+
+        function showPriceComparison() {
+            const schemes = [
+                { name: '方案一', price: 22172, description: '旗舰配置' },
+                { name: '方案二', price: 13690, description: '高端配置' },
+                { name: '方案三', price: 10746, description: '均衡配置' },
+                { name: '方案四', price: 9464, description: '实用配置' },
+                { name: '方案五', price: 8210, description: '经济配置' },
+                { name: '方案六', price: 5182, description: '基础配置' },
+                { name: '方案七', price: 3175, description: '入门配置' }
+            ];
+
+            let comparison = '价格对比（国补价格）：\n\n';
+            schemes.forEach((scheme, index) => {
+                const bar = '█'.repeat(Math.round(scheme.price / 500));
+                comparison += `${scheme.name} (${scheme.description}): ¥${scheme.price.toLocaleString()}\n${bar}\n\n`;
+            });
+
+            alert(comparison);
+        }
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加表格行的悬停效果
+            const tableRows = document.querySelectorAll('.comparison-table tr, .scheme-table tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // 添加方案卡片的点击效果
+            const schemeCards = document.querySelectorAll('.scheme-card');
+            schemeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // 移除其他卡片的选中状态
+                    schemeCards.forEach(c => c.style.borderColor = 'transparent');
+                    // 添加当前卡片的选中状态
+                    this.style.borderColor = '#667eea';
+                    this.style.borderWidth = '3px';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
